@@ -1,0 +1,174 @@
+---
+import '../styles/global.css';
+import '../styles/typography.css';
+import '../styles/animation.css';
+import '../styles/responsive.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Suvranil Ghatak — Computer Science & AI/ML Engineer',
+  description = 'Personal engineering portfolio of Suvranil Ghatak. Specializing in AI/ML, Deep Learning, Software Engineering, and AI-assisted workflows.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0A0A0A" />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content="Suvranil Ghatak" />
+    <meta name="keywords" content="Suvranil Ghatak, AI/ML Engineer, Computer Science, Deep Learning, Python, TypeScript, Lung AI, RentIQ, Portfolio, Software Engineer" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://suvranilghatak.dev/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/assets/images/photo-1-portrait.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://suvranilghatak.dev/" />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content="/assets/images/photo-1-portrait.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+      <div class="preloader-text">LOADING EXPERIENCE</div>
+      <div class="preloader-counter" id="preloader-counter">000</div>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-follow" id="cursor-follow"></div>
+
+    <!-- Film Grain Noise Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Atmospheric Canvas -->
+    <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+    <div class="content-layer">
+      <slot />
+    </div>
+
+    <!-- Persistent Bottom Status Bar -->
+    <div class="status-bar" aria-hidden="true">
+      <span class="plus-icon">
+        <svg viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="status-word">PRECISION</span>
+      <span class="plus-icon" style="animation-delay: -2s;">
+        <svg viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="status-word">IMMERSION</span>
+      <span class="plus-icon" style="animation-delay: -4s;">
+        <svg viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="status-word">ENGINEERING</span>
+      <span class="plus-icon" style="animation-delay: -6s;">
+        <svg viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Client-side Engine Initialization -->
+    <script>
+      import { AtmosphericParticleEngine } from '../canvas/ParticleSystem';
+      import { initScrollAnimations } from '../animations/scroll';
+
+      // ── Preloader ──
+      const preloader = document.getElementById('preloader');
+      const counter = document.getElementById('preloader-counter');
+      const barFill = document.getElementById('preloader-bar-fill');
+      let count = 0;
+
+      function updatePreloader() {
+        if (count < 100) {
+          count += Math.floor(Math.random() * 4) + 1;
+          if (count > 100) count = 100;
+          if (counter) counter.textContent = String(count).padStart(3, '0');
+          if (barFill) barFill.style.transform = `scaleX(${count / 100})`;
+          setTimeout(updatePreloader, 25 + Math.random() * 40);
+        } else {
+          if (counter) counter.textContent = '100';
+          if (barFill) barFill.style.transform = 'scaleX(1)';
+          setTimeout(() => {
+            if (preloader) preloader.classList.add('loaded');
+          }, 400);
+        }
+      }
+      updatePreloader();
+
+      // ── Custom Cursor ──
+      const cursorEl = document.getElementById('cursor-follow');
+      if (cursorEl && window.innerWidth > 640) {
+        let cursorX = 0, cursorY = 0;
+        let targetX = 0, targetY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+        });
+
+        function animateCursor() {
+          cursorX += (targetX - cursorX) * 0.15;
+          cursorY += (targetY - cursorY) * 0.15;
+          if (cursorEl) {
+            cursorEl.style.left = cursorX + 'px';
+            cursorEl.style.top = cursorY + 'px';
+          }
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover states
+        const hoverables = document.querySelectorAll('a, button, [role="button"], input, textarea, .hover-cinematic, .hover-lift');
+        hoverables.forEach(el => {
+          el.addEventListener('mouseenter', () => cursorEl.classList.add('hovering'));
+          el.addEventListener('mouseleave', () => cursorEl.classList.remove('hovering'));
+        });
+      }
+
+      // ── Canvas Atmosphere ──
+      try {
+        new AtmosphericParticleEngine('atmosphere-canvas');
+      } catch (err) {
+        console.warn('Canvas particle engine fallback:', err);
+      }
+
+      // ── GSAP Scroll Animations ──
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => initScrollAnimations());
+      } else {
+        initScrollAnimations();
+      }
+    </script>
+  </body>
+</html>

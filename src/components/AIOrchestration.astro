@@ -1,0 +1,228 @@
+---
+const workflowSteps = [
+  { step: '01', name: 'Idea', role: 'Human Core', desc: 'Identify real-world problems and formulate high-impact software/AI concepts.' },
+  { step: '02', name: 'Research', role: 'AI Multiplier', desc: 'Accelerated literature review across arXiv, PubMed, and state-of-the-art benchmarks.' },
+  { step: '03', name: 'Planning', role: 'Human & Spec', desc: 'Deconstruct requirements into strict PRDs, edge cases, and deterministic milestones.' },
+  { step: '04', name: 'Architecture', role: 'Human Rigor', desc: 'Define relational database schemas, REST contracts, and modular system boundaries.' },
+  { step: '05', name: 'AI Coding', role: 'AI Multiplier', desc: 'Agentic multi-file code synthesis using specialized tools (Antigravity/Cursor).' },
+  { step: '06', name: 'Testing', role: 'Continuous Loop', desc: 'Automated test suite generation, unit verification, and boundary stress-testing.' },
+  { step: '07', name: 'Validation', role: 'Human Judgment', desc: 'Manual code critique, architectural review, and security audit.' },
+  { step: '08', name: 'Deployment', role: 'Automated CI/CD', desc: 'Containerized deployment to edge delivery networks and production cloud.' }
+];
+---
+
+<div class="section-divider"></div>
+
+<section id="ai-orchestration" class="section-shell relative">
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="mb-14 reveal-init" style="text-align: center;">
+      <p class="section-kicker blossom" style="justify-content: center;">ACT III — SIGNATURE METHODOLOGY</p>
+      <h2 class="cinematic-title">
+        AI as an <br/><span class="serif-word">Engineering</span> <br/> Multiplier
+      </h2>
+      <div class="ai-quote reveal-init">
+        <p>"AI accelerates the workflow. Engineering judgment <span class="serif-accent">controls</span> it."</p>
+      </div>
+    </div>
+
+    <!-- Pipeline Steps -->
+    <div class="pipeline-grid stagger-container reveal-init">
+      {workflowSteps.map((item) => (
+        <div class="pipeline-step stagger-child">
+          <div class="pipeline-header">
+            <span class="pipeline-number">{item.step}</span>
+            <span class="pipeline-role">{item.role}</span>
+          </div>
+          <h4 class="pipeline-name">{item.name}</h4>
+          <p class="pipeline-desc">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Anti-pattern vs. Rigor Comparison -->
+    <div class="comparison-grid reveal-init">
+      <div class="compare-panel anti-pattern">
+        <span class="compare-label anti">ANTI-PATTERN (GENERIC AI CODING)</span>
+        <h4 class="compare-title">Vibe Coding Without Specs</h4>
+        <ul class="compare-list">
+          <li>✕ Blindly accepting hallucinated libraries and unverified APIs</li>
+          <li>✕ Zero database normalization or concurrency safeguards</li>
+          <li>✕ Bloated boilerplate and fragile monolithic codebases</li>
+          <li>✕ Superficial UI without accessible structure</li>
+        </ul>
+      </div>
+
+      <div class="compare-panel rigor">
+        <span class="compare-label good">OUR STANDARD (SUVRANIL'S RIGOR)</span>
+        <h4 class="compare-title">Agentic Multi-Step Verification</h4>
+        <ul class="compare-list good-list">
+          <li>✓ Formal PRDs & technical architecture locked in before execution</li>
+          <li>✓ Ponytail YAGNI discipline (Standard library first, zero bloat)</li>
+          <li>✓ Impeccable design quality floor & Emil Kowalski micro-motion</li>
+          <li>✓ Automated test loops and strict type-safety across all endpoints</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-quote {
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+    padding: 1.25rem 2rem;
+    border-left: 2px solid var(--accent-blossom);
+    background: rgba(244, 114, 182, 0.04);
+  }
+
+  .ai-quote p {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--accent-blossom-light);
+    line-height: 1.6;
+  }
+
+  .pipeline-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .pipeline-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .pipeline-step {
+    padding: 1.25rem;
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-card);
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .pipeline-step:hover {
+    border-color: rgba(220, 38, 38, 0.3);
+    background: rgba(220, 38, 38, 0.02);
+  }
+
+  .pipeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .pipeline-number {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--accent-red);
+  }
+
+  .pipeline-role {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    padding: 0.2rem 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .pipeline-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+  }
+
+  .pipeline-step:hover .pipeline-name {
+    color: var(--accent-red);
+  }
+
+  .pipeline-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .comparison-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .compare-panel {
+    padding: 1.5rem;
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-card);
+  }
+
+  .compare-panel.anti-pattern {
+    border-left: 3px solid rgba(239, 68, 68, 0.6);
+  }
+
+  .compare-panel.rigor {
+    border-left: 3px solid rgba(52, 211, 153, 0.6);
+  }
+
+  .compare-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .compare-label.anti {
+    color: #EF4444;
+  }
+
+  .compare-label.good {
+    color: #34D399;
+  }
+
+  .compare-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .compare-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .compare-list li {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .compare-list.good-list li {
+    color: #6EE7B7;
+  }
+</style>

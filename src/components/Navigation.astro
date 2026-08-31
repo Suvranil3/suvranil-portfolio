@@ -1,0 +1,329 @@
+---
+const navLinks = [
+  { name: 'Home', href: '#hero' },
+  { name: 'About', href: '#about' },
+  { name: 'Academics', href: '#academics' },
+  { name: 'Stack', href: '#skills' },
+  { name: 'AI Engine', href: '#ai-orchestration' },
+  { name: 'Work', href: '#projects' },
+  { name: 'Contact', href: '#contact' }
+];
+---
+
+<header class="nav-header" id="main-nav">
+  <nav class="nav-bar" aria-label="Main Navigation">
+    <!-- Brand -->
+    <a href="#hero" class="nav-brand" aria-label="Suvranil Ghatak Home">
+      <span class="brand-monogram">SG</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <div class="nav-links desktop-nav" role="menubar">
+      {navLinks.map((link) => (
+        <a href={link.href} class="nav-item" role="menuitem">
+          {link.name}
+          <span class="nav-plus" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 21 22" fill="none">
+              <path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </nav>
+
+  <!-- Fullscreen Mobile Menu -->
+  <div id="mobile-menu-overlay" class="mobile-overlay" aria-hidden="true">
+    <div class="mobile-overlay-content">
+      {navLinks.map((link, idx) => (
+        <a href={link.href} class="mobile-nav-link">
+          <span class="mobile-nav-number">0{idx + 1}</span>
+          <span class="mobile-nav-text">{link.name}</span>
+          <span class="nav-plus" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 21 22" fill="none">
+              <path d="M0 11.8077V10.1923H9.69231V0.5H11.3077V10.1923H21V11.8077H11.3077V21.5H9.69231V11.8077H0Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </a>
+      ))}
+      <div class="mobile-overlay-footer">
+        <a href="https://github.com/suvranilghatak" target="_blank" rel="noopener noreferrer" class="mobile-social-link">GITHUB</a>
+        <a href="https://linkedin.com/in/suvranilghatak" target="_blank" rel="noopener noreferrer" class="mobile-social-link">LINKEDIN</a>
+        <a href="mailto:ghataksuvranil@gmail.com" class="mobile-social-link">EMAIL</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    pointer-events: none;
+  }
+
+  .nav-bar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem clamp(1.5rem, 4vw, 3rem);
+    background: transparent;
+    transition: background 0.4s ease;
+  }
+
+  .nav-bar.scrolled {
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-brand {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .brand-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-card);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .brand-monogram:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .nav-item {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.25s ease;
+    position: relative;
+  }
+
+  .nav-item:hover {
+    color: var(--text-primary);
+  }
+
+  .nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 1rem;
+    right: 1rem;
+    height: 1px;
+    background: var(--accent-red);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s var(--ease-cinematic);
+  }
+
+  .nav-item:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .nav-plus {
+    display: inline-flex;
+    color: var(--text-dim);
+    transition: transform 0.6s var(--spring-physics), color 0.3s ease;
+  }
+
+  .nav-item:hover .nav-plus {
+    transform: rotate(90deg);
+    color: var(--accent-red);
+  }
+
+  /* Mobile Toggle */
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: none;
+    padding: 4px;
+    pointer-events: auto;
+  }
+
+  .mobile-toggle .bar {
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--text-primary);
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+
+  .mobile-toggle.active .bar:first-child {
+    transform: rotate(45deg) translate(3px, 3px);
+  }
+
+  .mobile-toggle.active .bar:last-child {
+    transform: rotate(-45deg) translate(3px, -3px);
+  }
+
+  /* Fullscreen Mobile Overlay */
+  .mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    background: rgba(5, 5, 5, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s var(--ease-cinematic), visibility 0.5s;
+    pointer-events: none;
+  }
+
+  .mobile-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-overlay-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: color 0.25s ease;
+  }
+
+  .mobile-nav-link:hover {
+    color: var(--accent-red);
+  }
+
+  .mobile-nav-number {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .mobile-nav-text {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    flex: 1;
+  }
+
+  .mobile-overlay-footer {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .mobile-social-link {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .mobile-social-link:hover {
+    color: var(--accent-red);
+  }
+
+  @media (max-width: 1023px) {
+    .desktop-nav { display: none; }
+    .mobile-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  // Mobile menu toggle
+  const toggleBtn = document.getElementById('mobile-nav-toggle');
+  const overlay = document.getElementById('mobile-menu-overlay');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  if (toggleBtn && overlay) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = overlay.classList.toggle('open');
+      toggleBtn.classList.toggle('active');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      overlay.setAttribute('aria-hidden', String(!isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        overlay.classList.remove('open');
+        toggleBtn.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  // Scroll-aware nav background
+  const navBar = document.querySelector('.nav-bar');
+  if (navBar) {
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY > 80) {
+        navBar.classList.add('scrolled');
+      } else {
+        navBar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+  }
+</script>

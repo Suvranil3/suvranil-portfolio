@@ -1,0 +1,176 @@
+---
+---
+
+<div class="section-divider"></div>
+
+<section id="about" class="section-shell relative">
+  <div class="container">
+    
+    <!-- Cinematic Title -->
+    <div class="about-intro reveal-init">
+      <p class="section-kicker">ACT II — THE BUILDER</p>
+      <h2 class="cinematic-title">
+        This Will <br/> <span class="serif-word">Feel</span> <br/> Different
+      </h2>
+    </div>
+
+    <div class="about-grid">
+      
+      <!-- Photo Column -->
+      <div class="about-visual reveal-init">
+        <div class="img-reveal">
+          <img 
+            src="/assets/images/photo-2-builder.jpg" 
+            alt="Suvranil Ghatak — Builder & Researcher" 
+            class="about-photo parallax-img"
+            loading="lazy"
+            width="500"
+            height="625"
+          />
+        </div>
+      </div>
+
+      <!-- Narrative Column -->
+      <div class="about-narrative reveal-init">
+        <p class="about-cinematic-text">
+          <span class="about-indent"></span>
+          I don't just build software — I create systems that people trust and rely on.
+          From the first architecture decision to the smallest optimization, I care about 
+          the details that make engineering feel precise, reliable, and worth depending on.
+        </p>
+
+        <div class="about-body space-y-4">
+          <p class="body-standard text-secondary">
+            I am a <strong class="text-white">Computer Science & Engineering undergraduate</strong> with a deep focus in <strong class="text-white">Artificial Intelligence & Machine Learning</strong>. My work sits at the intersection of deep neural networks, distributed systems, and modern AI-accelerated engineering workflows.
+          </p>
+          <p class="body-standard text-secondary">
+            Whether designing deep convolutional models to classify complex thoracic CT patterns (<strong style="color: var(--accent-red);">Lung AI</strong>), engineering end-to-end multi-tier rental lifecycle architectures (<strong style="color: var(--accent-gold);">RentIQ</strong>), or building high-concurrency tournament systems, I approach every challenge with systemic discipline.
+          </p>
+        </div>
+
+        <!-- Pillars -->
+        <div class="about-pillars stagger-container">
+          <div class="pillar stagger-child">
+            <span class="pillar-number">01</span>
+            <div>
+              <p class="pillar-title">Neural Architectures</p>
+              <p class="pillar-desc">Deep CNNs, CLAHE image transforms, and medical imaging research.</p>
+            </div>
+          </div>
+          <div class="pillar stagger-child">
+            <span class="pillar-number">02</span>
+            <div>
+              <p class="pillar-title">Full-Stack Scale</p>
+              <p class="pillar-desc">TypeScript, Java, Python, REST contracts, and ACID database schemas.</p>
+            </div>
+          </div>
+          <div class="pillar stagger-child">
+            <span class="pillar-number">03</span>
+            <div>
+              <p class="pillar-title">AI Orchestration</p>
+              <p class="pillar-desc">Harnessing AI tooling for 5x rapid prototyping and rigorous test loops.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-intro {
+    text-align: center;
+    margin-bottom: clamp(4rem, 8vh, 7rem);
+  }
+
+  .about-intro .section-kicker {
+    justify-content: center;
+  }
+
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+
+  .about-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    aspect-ratio: 4 / 5;
+    display: block;
+  }
+
+  .about-cinematic-text {
+    font-family: var(--font-body);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .about-indent {
+    display: inline-block;
+    width: 3rem;
+  }
+
+  .about-body {
+    margin-bottom: 2.5rem;
+  }
+
+  .about-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background 0.3s ease;
+  }
+
+  .pillar:hover {
+    background: rgba(220, 38, 38, 0.03);
+  }
+
+  .pillar-number {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--accent-red);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+  }
+
+  .pillar-title {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .pillar-desc {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+</style>

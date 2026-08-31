@@ -1,0 +1,228 @@
+/* ══ Cinematic Animation & Motion System ══ */
+
+/* ── Hardware Acceleration ── */
+.gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* ── Cinematic Hover (red glow + lift) ── */
+.hover-cinematic {
+  transition: transform 400ms var(--spring-physics),
+              box-shadow 400ms var(--spring-physics),
+              border-color 400ms var(--spring-physics);
+}
+
+.hover-cinematic:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px -20px rgba(220, 38, 38, 0.2),
+              0 0 1px rgba(220, 38, 38, 0.4);
+}
+
+/* Legacy hover-lift — maps to cinematic */
+.hover-lift {
+  transition: transform 400ms var(--spring-physics),
+              box-shadow 400ms var(--spring-physics),
+              border-color 400ms var(--spring-physics);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 60px -15px rgba(220, 38, 38, 0.15);
+}
+
+/* ── Active Press (scale down on tap) ── */
+.active-press:active {
+  transform: scale(0.97);
+  transition: transform 80ms ease-out;
+}
+
+/* ── Film Grain Shift ── */
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, -3%); }
+  50% { transform: translate(3%, 1%); }
+  75% { transform: translate(-1%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── Text Reveal (slide up from mask) ── */
+@keyframes revealUp {
+  0% {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes revealFade {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Marquee Infinite Scroll ── */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeScrollReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ── Ambient Glow Pulse ── */
+@keyframes ambientGlowPulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.05);
+  }
+}
+
+/* ── Subtle Float ── */
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ── Radar Sweep ── */
+@keyframes radarSweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ── Laser Line ── */
+@keyframes laserLine {
+  0% { transform: translateX(-100%); }
+  50%, 100% { transform: translateX(100%); }
+}
+
+/* ── Status Pulse ── */
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.8); }
+}
+
+/* ── Cinematic Border Shimmer ── */
+@keyframes borderShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Utility Classes ── */
+.glow-pulse {
+  animation: ambientGlowPulse 6s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: subtleFloat 8s ease-in-out infinite;
+}
+
+/* ── Shimmer Border ── */
+.shimmer-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-border::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.06), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.shimmer-border:hover::after {
+  transform: translateX(100%);
+}
+
+/* ── GSAP Animated Reveal Initial States ── */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(30px);
+  will-change: opacity, transform;
+}
+
+/* ── Cinematic Line Reveal (horizontal wipe) ── */
+.line-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.line-reveal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  transform-origin: right;
+  transition: transform 0.8s var(--ease-dramatic);
+}
+
+.line-reveal.revealed::after {
+  transform: scaleX(0);
+}
+
+/* ── Stagger Ready ── */
+.stagger-child {
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+/* ── Counter Digit ── */
+.counter-digit {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Cinematic Image Reveal ── */
+.img-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: 2;
+  transform-origin: bottom;
+  transition: transform 1s var(--ease-dramatic);
+}
+
+.img-reveal.revealed::before {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.img-reveal img {
+  transform: scale(1.15);
+  transition: transform 1.2s var(--ease-cinematic);
+}
+
+.img-reveal.revealed img {
+  transform: scale(1);
+}

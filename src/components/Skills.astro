@@ -1,0 +1,184 @@
+---
+import { skillCategories } from '../data/skills';
+---
+
+<div class="section-divider"></div>
+
+<section id="skills" class="section-shell relative">
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="mb-14 reveal-init" style="text-align: center;">
+      <p class="section-kicker" style="justify-content: center;">ACT III — THE STACK</p>
+      <h2 class="cinematic-title">
+        Technical <span class="serif-word">Constellation</span>
+      </h2>
+      <p class="body-standard text-secondary max-w-2xl mx-auto mt-4">
+        Every language, framework, and deep learning library is part of an integrated system — not isolated skills, but composable engineering capabilities.
+      </p>
+    </div>
+
+    <!-- Facts & Figures Counter Row -->
+    <div class="facts-row reveal-init">
+      <div class="fact-box">
+        <span class="stat-number" data-count="6">0</span>
+        <p class="stat-label">Skill Domains</p>
+      </div>
+      <div class="fact-box">
+        <span class="stat-number" data-count="25">0</span>
+        <p class="stat-label">Technologies Mastered</p>
+      </div>
+      <div class="fact-box">
+        <span class="stat-number" data-count="3">0</span>
+        <p class="stat-label">Flagship Projects Shipped</p>
+      </div>
+    </div>
+
+    <!-- Skill Category Cards -->
+    <div class="skills-grid stagger-container">
+      {skillCategories.map((category) => (
+        <div class="skill-card hover-cinematic stagger-child">
+          <div class="skill-card-header">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-dim block">{category.shortName}</span>
+              <h3 class="font-display text-lg font-bold text-white mt-1">{category.name}</h3>
+            </div>
+            <span class="skill-dot" style={`background-color: ${category.accentColor}; box-shadow: 0 0 12px ${category.accentColor};`}></span>
+          </div>
+
+          <p class="text-xs text-secondary leading-relaxed mb-6">
+            {category.description}
+          </p>
+
+          <div class="skill-chips">
+            {category.skills.map((skill) => (
+              <div class={`skill-chip ${skill.highlight ? 'highlight' : ''}`}>
+                <span class="skill-name">{skill.name}</span>
+                {skill.tag && <span class="skill-tag">{skill.tag}</span>}
+              </div>
+            ))}
+          </div>
+
+          <div class="skill-card-footer">
+            <span>COMPETENCY</span>
+            <span style="color: var(--accent-red);">PRODUCTION-READY</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .facts-row {
+    display: flex;
+    justify-content: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-bottom: clamp(3rem, 6vh, 5rem);
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .fact-box {
+    text-align: center;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .skills-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .skill-card {
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-card);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .skill-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .skill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-chip {
+    display: inline-flex;
+    flex-direction: column;
+    padding: 0.3rem 0.6rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.25s var(--spring-physics);
+  }
+
+  .skill-chip:hover {
+    background: rgba(220, 38, 38, 0.06);
+    border-color: rgba(220, 38, 38, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .skill-chip.highlight {
+    background: rgba(220, 38, 38, 0.05);
+    border-color: rgba(220, 38, 38, 0.2);
+  }
+
+  .skill-name {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    color: var(--text-dim);
+    margin-top: 1px;
+  }
+
+  .skill-card-footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style>

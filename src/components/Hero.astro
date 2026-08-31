@@ -1,0 +1,272 @@
+---
+---
+
+<section id="hero" class="hero-cinematic">
+  <!-- Full-bleed Background Portrait -->
+  <div class="hero-bg-wrapper">
+    <img 
+      src="/assets/images/photo-1-portrait.jpg" 
+      alt="Suvranil Ghatak" 
+      class="hero-bg-image parallax-img"
+      loading="eager"
+      width="1200"
+      height="800"
+    />
+    <div class="hero-bg-overlay"></div>
+  </div>
+
+  <!-- Expertise Bar (top) -->
+  <div class="hero-expertise">
+    <div class="expertise-bar reveal-init">
+      <span>AI / ML ENGINEER</span>
+      <span>DEEP LEARNING</span>
+      <span>SYSTEMS ARCHITECT</span>
+    </div>
+  </div>
+
+  <!-- Centered Cinematic Title -->
+  <div class="hero-center">
+    <div class="hero-title-stack">
+      <div class="text-mask">
+        <h1 class="hero-line-1">SUVRANIL</h1>
+      </div>
+      <div class="text-mask">
+        <h1 class="hero-line-2">GHATAK</h1>
+      </div>
+    </div>
+
+    <div class="hero-subtitle reveal-init">
+      <p class="hero-intro-text">
+        I believe the best systems aren't just built — they're <span class="serif-accent">felt.</span><br/>
+        That's why I focus on engineering experiences that are precise,<br/>
+        intelligent, and memorable from the very first interaction.
+      </p>
+    </div>
+
+    <!-- Status Badge -->
+    <div class="hero-status reveal-init">
+      <span class="status-dot"></span>
+      <span class="status-label">B.Tech CSE • AI / ML Specialization</span>
+    </div>
+  </div>
+
+  <!-- Bottom CTA Row -->
+  <div class="hero-bottom reveal-init">
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary active-press">
+        Explore Creations
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      <a href="#skills" class="btn btn-secondary active-press">The Technical Stack</a>
+      <a href="#contact" class="btn btn-outline-cyan active-press">Connect</a>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-number" data-count="03">0</span>
+        <span class="stat-label">Flagship Systems</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-number" data-count="96.4%">0</span>
+        <span class="stat-label">Lung AI Accuracy</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-number serif-accent" style="font-size: clamp(1.5rem, 3vw, 2.5rem);">AI-First</span>
+        <span class="stat-label">Orchestration</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee Rail -->
+  <div class="marquee-rail hero-marquee">
+    <div class="marquee-track">
+      <h4>It Was Always Going to Be This Way.</h4>
+      <h4 class="serif-accent">It Was Always Going to Be This Way.</h4>
+      <h4>It Was Always Going to Be This Way.</h4>
+      <h4 class="serif-accent">It Was Always Going to Be This Way.</h4>
+      <h4>It Was Always Going to Be This Way.</h4>
+      <h4 class="serif-accent">It Was Always Going to Be This Way.</h4>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-cinematic {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  /* Background Image */
+  .hero-bg-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transform: scale(1.05);
+    will-change: transform;
+  }
+
+  .hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.3) 30%, rgba(10,10,10,0.7) 70%, rgba(10,10,10,0.95) 100%),
+      radial-gradient(ellipse at center, transparent 30%, rgba(10,10,10,0.8) 100%);
+  }
+
+  /* Expertise Bar */
+  .hero-expertise {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+    margin-top: 6rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Center Content */
+  .hero-center {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .hero-title-stack {
+    margin-bottom: 2rem;
+  }
+
+  .hero-line-1, .hero-line-2 {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 14vw, 12rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+
+  .hero-line-2 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.5);
+  }
+
+  .hero-subtitle {
+    max-width: 580px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-intro-text {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  .hero-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-red);
+    box-shadow: 0 0 12px var(--accent-red);
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+
+  .status-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Bottom CTA & Stats */
+  .hero-bottom {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: var(--container-max);
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  /* Marquee */
+  .hero-marquee {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    margin-top: auto;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: none;
+  }
+
+  @media (max-width: 768px) {
+    .hero-line-1, .hero-line-2 {
+      font-size: clamp(3rem, 15vw, 5rem);
+    }
+
+    .hero-stats {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-intro-text br {
+      display: none;
+    }
+
+    .hero-expertise {
+      margin-top: 5rem;
+    }
+  }
+</style>

@@ -1,0 +1,131 @@
+---
+import { engineeringPrinciples } from '../data/experience';
+
+const devCycle = ['Think', 'Build', 'Test', 'Break', 'Learn', 'Improve', 'Ship'];
+---
+
+<div class="section-divider"></div>
+
+<section id="philosophy" class="section-shell relative">
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="mb-14 reveal-init" style="text-align: center;">
+      <p class="section-kicker" style="justify-content: center;">ACT V — THE ENGINEER</p>
+      <h2 class="cinematic-title">
+        Engineering <span class="serif-word">Discipline</span>
+      </h2>
+      <p class="body-standard text-secondary max-w-2xl mx-auto mt-4">
+        Different systems. Different problem spaces. The same foundational rigor: decompose complexity, write minimal resilient code, and verify every boundary.
+      </p>
+    </div>
+
+    <!-- Infinite Dev Cycle Marquee -->
+    <div class="marquee-rail reveal-init" style="margin-bottom: 3rem;">
+      <div class="marquee-track">
+        {[...devCycle, ...devCycle, ...devCycle, ...devCycle].map((stage, idx) => (
+          <span>
+            {stage.toUpperCase()}
+            {idx < devCycle.length * 4 - 1 && <span class="marquee-separator">→</span>}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Philosophy Cards -->
+    <div class="philosophy-grid stagger-container">
+      {engineeringPrinciples.map((principle) => (
+        <div class="philosophy-card hover-cinematic stagger-child">
+          <div class="philosophy-header">
+            <span class="philosophy-number">{principle.number}</span>
+            <span class="philosophy-dot"></span>
+          </div>
+          <h3 class="philosophy-title">{principle.title}</h3>
+          <p class="philosophy-desc">{principle.description}</p>
+          <div class="philosophy-footer">
+            <span>ENGINEERING CORE</span>
+            <span style="color: var(--accent-red);">NON-NEGOTIABLE</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee-separator {
+    color: var(--accent-red);
+    margin: 0 0.5rem;
+  }
+
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .philosophy-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .philosophy-card {
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-card);
+    padding: clamp(1.5rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .philosophy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .philosophy-number {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dim);
+  }
+
+  .philosophy-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-red);
+  }
+
+  .philosophy-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .philosophy-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .philosophy-footer {
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style>

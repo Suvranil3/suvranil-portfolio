@@ -1,0 +1,20 @@
+{
+  "name": "suvranil-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev --host",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "astro": "^4.16.18",
+    "gsap": "^3.12.7"
+  },
+  "devDependencies": {
+    "@types/gsap": "^3.0.0",
+    "typescript": "^5.9.3"
+  }
+}

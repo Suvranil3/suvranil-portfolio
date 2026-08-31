@@ -1,0 +1,321 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  reverse?: boolean;
+}
+
+const { project, reverse = false } = Astro.props;
+---
+
+<article id={`project-${project.id}`} class="project-case-study reveal-init">
+  
+  <!-- Red Top Accent -->
+  <div class={`project-accent-line ${project.id === 'lung-ai' ? 'red' : project.id === 'rentiq' ? 'gold' : 'emerald'}`}></div>
+
+  <div class={`project-layout ${reverse ? 'reverse' : ''}`}>
+    
+    <!-- Column 1: Narrative -->
+    <div>
+      <div class="project-meta">
+        <span class="project-number">{project.number}</span>
+        <span class="badge-tag cyan">{project.badge}</span>
+        <span class="text-mono-sm text-dim">{project.domain}</span>
+      </div>
+
+      <h3 class="project-title">{project.title}</h3>
+      <p class="project-subtitle">{project.subtitle}</p>
+      
+      <p class="body-standard text-secondary mb-6 leading-relaxed">
+        {project.summary}
+      </p>
+
+      {project.disclaimer && (
+        <div class="project-disclaimer">
+          <strong>Notice:</strong> {project.disclaimer}
+        </div>
+      )}
+
+      <!-- Problem & Solution -->
+      <div class="problem-solution">
+        <div class="ps-box">
+          <span class="ps-label red">THE ENGINEERING CHALLENGE</span>
+          <p class="ps-text">{project.problem}</p>
+        </div>
+        <div class="ps-box">
+          <span class="ps-label green">THE SYSTEMIC SOLUTION</span>
+          <p class="ps-text">{project.solution}</p>
+        </div>
+      </div>
+
+      <!-- Action Links -->
+      <div class="project-actions">
+        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary text-xs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          Repository
+        </a>
+        <a href="#contact" class="btn btn-outline-cyan text-xs">Discuss Architecture</a>
+      </div>
+    </div>
+
+    <!-- Column 2: Technical Breakdown -->
+    <div>
+      <!-- Metrics -->
+      <div class="metrics-grid stagger-container">
+        {project.metrics.map((metric) => (
+          <div class="metric-box stagger-child">
+            <span class="metric-label">{metric.label}</span>
+            <span class="metric-value">{metric.value}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Architecture -->
+      <div class="arch-panel">
+        <span class="arch-label">SYSTEM ARCHITECTURE & PIPELINE</span>
+        <div class="arch-steps">
+          {project.architecture.steps.map((step) => (
+            <div class="arch-step">
+              <span class="arch-step-name">{step.name}</span>
+              <span class="arch-step-desc">{step.description}</span>
+            </div>
+          ))}
+        </div>
+        <div class="arch-summary">
+          Flow: {project.architecture.summary}
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div>
+        <span class="tech-label">TECHNOLOGY STACK</span>
+        <div class="tech-chips">
+          {project.technologies.map((tech) => (
+            <span class="tech-chip">{tech}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-case-study {
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-card);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .project-case-study:hover {
+    border-color: rgba(220, 38, 38, 0.2);
+    box-shadow: 0 20px 60px -15px rgba(220, 38, 38, 0.1);
+  }
+
+  .project-accent-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+  }
+
+  .project-accent-line.red { background: linear-gradient(90deg, var(--accent-red) 0%, transparent 100%); }
+  .project-accent-line.gold { background: linear-gradient(90deg, var(--accent-gold) 0%, transparent 100%); }
+  .project-accent-line.emerald { background: linear-gradient(90deg, var(--accent-emerald) 0%, transparent 100%); }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .project-number {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dim);
+  }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-subtitle {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--accent-red);
+    margin-bottom: 1rem;
+  }
+
+  .project-disclaimer {
+    padding: 0.875rem;
+    margin-bottom: 1.5rem;
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    font-size: 0.75rem;
+    color: #FCD34D;
+  }
+
+  .problem-solution {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ps-box {
+    padding: 1rem;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .ps-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .ps-label.red { color: #EF4444; }
+  .ps-label.green { color: #34D399; }
+
+  .ps-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* Column 2 */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .metric-box {
+    padding: 1rem;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .metric-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: block;
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .arch-panel {
+    padding: 1.25rem;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 1.5rem;
+  }
+
+  .arch-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--accent-red);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .arch-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .arch-step-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: block;
+  }
+
+  .arch-step-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .arch-summary {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--text-dim);
+  }
+
+  .tech-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .tech-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .tech-chip {
+    padding: 0.3rem 0.6rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--text-secondary);
+    transition: border-color 0.2s ease;
+  }
+
+  .tech-chip:hover {
+    border-color: rgba(220, 38, 38, 0.3);
+  }
+</style>

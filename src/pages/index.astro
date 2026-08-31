@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import AcademicJourney from '../components/AcademicJourney.astro';
+import Skills from '../components/Skills.astro';
+import AIOrchestration from '../components/AIOrchestration.astro';
+import ProjectSection from '../components/ProjectSection.astro';
+import EngineeringPhilosophy from '../components/EngineeringPhilosophy.astro';
+import FinalScene from '../components/FinalScene.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Suvranil Ghatak — Computer Science & AI/ML Engineer"
+  description="Personal engineering portfolio of Suvranil Ghatak. Specializing in AI/ML, Deep Learning, Software Engineering, and AI-assisted workflows."
+>
+  <Navigation />
+  
+  <main id="main-content">
+    <Hero />
+    <About />
+    <AcademicJourney />
+    <Skills />
+    <AIOrchestration />
+    <ProjectSection />
+    <EngineeringPhilosophy />
+    <FinalScene />
+  </main>
+
+  <Footer />
+</Layout>

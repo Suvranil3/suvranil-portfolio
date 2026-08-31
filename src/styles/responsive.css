@@ -1,0 +1,136 @@
+/* ══ Cinematic Responsive Layout ══ */
+
+/* ── Large Screens ── */
+@media (min-width: 1024px) {
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .project-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .project-layout.reverse {
+    direction: rtl;
+  }
+  .project-layout.reverse > * {
+    direction: ltr;
+  }
+}
+
+/* ── Tablet & Mobile ── */
+@media (max-width: 1023px) {
+  .section-shell {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .project-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* Hide status bar on mobile */
+  .status-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .display-hero {
+    font-size: 3rem;
+  }
+
+  .cinematic-title {
+    font-size: 2.25rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .button-group-responsive {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Hide custom cursor on touch devices */
+  .cursor-follow {
+    display: none !important;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  a, button, input, textarea, select, [role="button"] {
+    cursor: auto;
+  }
+}
+
+/* ── Accessibility: Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .stagger-child {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #atmosphere-canvas {
+    display: none !important;
+  }
+
+  .grain-overlay {
+    display: none !important;
+  }
+
+  .cursor-follow {
+    display: none !important;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}

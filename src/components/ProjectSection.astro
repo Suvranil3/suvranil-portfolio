@@ -1,0 +1,29 @@
+---
+import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+---
+
+<div class="section-divider"></div>
+
+<section id="projects" class="section-shell relative">
+  <div class="container">
+    
+    <!-- Section Header -->
+    <div class="mb-14 reveal-init" style="text-align: center;">
+      <p class="section-kicker" style="justify-content: center;">ACT IV — THE THREE CREATIONS</p>
+      <h2 class="cinematic-title">
+        Flagship <span class="serif-word">Engineering</span>
+      </h2>
+      <p class="body-standard text-secondary max-w-2xl mx-auto mt-4">
+        Deep technical explorations across medical computer vision, distributed asset leasing engines, and constraint-satisfaction tournament architectures.
+      </p>
+    </div>
+
+    <!-- Project Case Studies -->
+    <div class="space-y-6">
+      {projects.map((project, idx) => (
+        <ProjectCard project={project} reverse={idx % 2 === 1} />
+      ))}
+    </div>
+  </div>
+</section>
